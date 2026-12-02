@@ -10,9 +10,11 @@ from .errors import (
     UnsupportedBlendFeatureError,
 )
 from .file import BlendFile, open_blend
+from .datablocks import BlendDataIndex
 
 __all__ = [
     "BlendFile",
+    "BlendDataIndex",
     "BlendImportError",
     "BoundsError",
     "InvalidBlendFileError",
