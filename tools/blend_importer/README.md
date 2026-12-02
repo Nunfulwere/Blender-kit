@@ -56,8 +56,25 @@ The typed decoder and datablock index are low-level foundations, not yet a compl
 
 Synthetic unit tests cover the container, SDNA tables, and initial typed decoding. They have not yet been run against real `.blend` fixtures from multiple Blender versions. SDNA layout and ABI assumptions must be validated against such fixtures before claiming broad compatibility.
 
-## Licensing and attribution
+## Licensing and required public credit
 
-This standalone importer is licensed under the MIT License; see [LICENSE](LICENSE). If you use or redistribute this importer, retain its copyright notice and the MIT license text. The main Blender-kit repository is licensed separately under Apache-2.0. The importer subdirectory has its own MIT license, which applies to this importer rather than changing the license of the rest of the repository.
+The importer is licensed under the **Nunfulwere Public Credit License**, a
+custom permissive license based on MIT with an additional mandatory
+public-attribution condition. See [LICENSE](LICENSE).
 
-Blender's public source and file-format behavior may be studied as a technical reference. This project is independently implemented and does not intentionally copy Blender source code.
+If you publicly release, distribute, publish, or make available a product,
+application, service, project, or other work incorporating this importer or a
+substantial portion of it, you must provide a clear public credit identifying
+**Nunfulwere** and **Blender-kit**, with a link to
+https://github.com/Nunfulwere/Blender-kit. The credit may appear in the
+product's credits or acknowledgements, documentation, public project page, or
+an equivalent public credits page.
+
+Suggested importer-specific credit:
+
+> Uses the Blender-kit .blend importer by Nunfulwere:
+> https://github.com/Nunfulwere/Blender-kit
+
+Private, internal, or personal use that is not made available to the public
+does not by itself trigger the public-credit condition. This is a custom
+license, not the unmodified standard MIT License.
