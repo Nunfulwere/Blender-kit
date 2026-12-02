@@ -11,7 +11,7 @@ class TypedDecodeTests(unittest.TestCase):
     def setUp(self):
         names = ("value", "ratio", "*target", "pair[2]")
         types = ("int", "float", "void", "Example")
-        lengths = (4, 4, 8, 20)
+        lengths = (4, 4, 8, 24)
         members = (
             SDNAMember(0, 0, "int", "value", False, ()),
             SDNAMember(1, 1, "float", "ratio", False, ()),
