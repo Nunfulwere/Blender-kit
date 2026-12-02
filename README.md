@@ -30,7 +30,7 @@ The browser-based [Blender Importer Test Lab](https://nunfulwere.github.io/Blend
 
 - Files are read in your browser; the selected `.blend` is not uploaded to the site.
 - The lab loads the Python runtime and importer source code from public hosting.
-- Current file-size limit: 256 MiB.
+- file-size limit: 32 MiB on Android and 128 MiB on desktop.
 - Reports include header details, binary blocks, embedded SDNA counts, and currently recognized ID datablocks.
 - A successful test covers only the implemented parser layers; it does not imply full mesh, material, animation, or scene import support.
 
