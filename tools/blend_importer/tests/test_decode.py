@@ -38,6 +38,28 @@ class TypedDecodeTests(unittest.TestCase):
         self.assertEqual(decoded[0]["value"], 5)
         self.assertEqual(decoded[0]["pair"], [2, 3])
 
+    def test_decode_long_uses_embedded_type_width(self):
+        for width, fmt, expected in ((4, "i", -123456), (8, "q", -9876543210)):
+            with self.subTest(width=width):
+                names = ("value",)
+                types = ("long", "LongValue")
+                lengths = (width, width)
+                member = SDNAMember(0, 0, "long", "value", False, ())
+                sdna = SDNA(names, types, lengths, (SDNAStruct(1, "LongValue", (member,)),))
+                decoder = StructDecoder(SDNALayout(sdna, 8), "<")
+                self.assertEqual(decoder.decode(struct.pack("<" + fmt, expected), "LongValue")["value"], expected)
+
+    def test_decode_unsigned_long_uses_embedded_type_width(self):
+        for width, fmt, expected in ((4, "I", 4000000000), (8, "Q", 2**63 + 5)):
+            with self.subTest(width=width):
+                names = ("value",)
+                types = ("unsigned long", "UnsignedLongValue")
+                lengths = (width, width)
+                member = SDNAMember(0, 0, "unsigned long", "value", False, ())
+                sdna = SDNA(names, types, lengths, (SDNAStruct(1, "UnsignedLongValue", (member,)),))
+                decoder = StructDecoder(SDNALayout(sdna, 8), "<")
+                self.assertEqual(decoder.decode(struct.pack("<" + fmt, expected), "UnsignedLongValue")["value"], expected)
+
     def test_address_map(self):
         block = BHead("DATA", 8, 0x1000, 0, 1, 0, 0, memoryview(b"abcdefgh"))
         found = AddressMap([block]).resolve(PointerRef(0x1003))
