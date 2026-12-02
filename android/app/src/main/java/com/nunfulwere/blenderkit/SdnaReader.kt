@@ -11,6 +11,7 @@ data class SdnaSchema(
     val nameCount: Int,
     val typeCount: Int,
     val structCount: Int,
+    val typeLengths: List<Int>,
     val structs: List<SdnaStruct>
 )
 
@@ -26,7 +27,7 @@ class SdnaReader(payload: ByteArray, private val order: ByteOrder) {
         val types = readStrings("type")
         align4()
         expect("TLEN")
-        repeat(types.size) { readU16() }
+        val typeLengths = List(types.size) { readU16() }
         align4()
         expect("STRC")
         val structCount = readCount("struct")
@@ -48,7 +49,7 @@ class SdnaReader(payload: ByteArray, private val order: ByteOrder) {
             }
             structs.add(SdnaStruct(types[typeIndex], members))
         }
-        return SdnaSchema(names.size, types.size, structCount, structs)
+        return SdnaSchema(names.size, types.size, structCount, typeLengths, structs)
     }
 
     private fun expect(value: String) {
