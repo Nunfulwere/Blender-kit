@@ -35,11 +35,17 @@ class SDNA:
     structs: tuple[SDNAStruct, ...]
 
 
+def _align4(reader: BinaryReader) -> None:
+    reader.offset = (reader.offset + 3) & ~3
+    if reader.offset > len(reader.data):
+        raise BoundsError("SDNA alignment exceeds DNA1 block")
+
+
 def _read_c_string(reader: BinaryReader) -> str:
     chars = bytearray()
     while True:
         byte = reader.read(1)
-        if byte == b"\0":
+        if byte == b"\\0":
             break
         chars.extend(byte)
         if len(chars) > 65536:
@@ -73,7 +79,6 @@ def _array_dimensions(member_name: str) -> tuple[int, ...]:
 
 
 def _is_pointer(member_name: str) -> bool:
-    # SDNA pointer names use leading '*' markers, possibly with qualifiers.
     return member_name.lstrip().startswith("*")
 
 
@@ -91,16 +96,17 @@ def parse_sdna(payload: bytes | memoryview, endian_prefix: str = "<") -> SDNA:
     if reader.read(4) != b"NAME":
         raise InvalidBlendFileError("SDNA NAME section missing")
     names = _read_string_table(reader, "name")
+    _align4(reader)
     if reader.read(4) != b"TYPE":
         raise InvalidBlendFileError("SDNA TYPE section missing")
     types = _read_string_table(reader, "type")
+    _align4(reader)
     if reader.read(4) != b"TLEN":
         raise InvalidBlendFileError("SDNA TLEN section missing")
     if len(types) > MAX_SCHEMA_ITEMS:
         raise BoundsError("SDNA type count exceeds safety limit")
     type_lengths = tuple(reader.unpack("H")[0] for _ in types)
-    # Sections are padded to 4-byte boundaries.
-    reader.offset = (reader.offset + 3) & ~3
+    _align4(reader)
     if reader.read(4) != b"STRC":
         raise InvalidBlendFileError("SDNA STRC section missing")
     (struct_count,) = reader.unpack("I")
