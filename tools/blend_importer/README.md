@@ -93,4 +93,4 @@ license, not the unmodified standard MIT License.
 
 Use the [Blender-kit Importer Test Lab](https://nunfulwere.github.io/Blender-kit/) to try real `.blend` files in a browser. It runs this package client-side through Pyodide and currently checks the container, embedded SDNA, typed record decoding, and generic ID datablock discovery.
 
-The selected file stays in the browser; it is not uploaded to the Pages site. The current UI limit is 256 MiB. See [the lab documentation](../../pages/README.md) for coverage and deployment details. This is a development test harness, not yet a complete Blender project importer.
+The selected file stays in the browser; it is not uploaded to the Pages site. The the UI limit is 32 MiB on Android and 128 MiB on desktop. See [the lab documentation](../../pages/README.md) for coverage and deployment details. This is a development test harness, not yet a complete Blender project importer.
