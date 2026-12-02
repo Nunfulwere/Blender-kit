@@ -53,7 +53,7 @@ class MainActivity : Activity() {
             textSize = 13f
             setTextColor(0xFFE9EDF3.toInt())
             setPadding(0, 18, 0, 0)
-            textIsSelectable = true
+            isTextSelectable = true
         }
         root.addView(title)
         root.addView(intro)
