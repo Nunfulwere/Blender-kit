@@ -179,6 +179,21 @@ class MainActivity : Activity() {
                 sdnaSchema.structs.take(40).forEach { struct ->
                     appendLine(struct.typeName + "  (" + struct.members.size + " members)")
                 }
+                val inspectNames = setOf("Object", "Mesh", "Scene", "Material", "Image",
+                    "Curve", "Camera", "Light", "Key", "bArmature", "bAction", "FCurve",
+                    "MVert", "MPoly", "MLoop")
+                val important = sdnaSchema.structs.filter { it.typeName in inspectNames }
+                if (important.isNotEmpty()) {
+                    appendLine()
+                    appendLine("IMPORTANT STRUCTURE FIELDS")
+                    important.forEach { struct ->
+                        appendLine(struct.typeName + ":")
+                        struct.members.take(32).forEach { member ->
+                            appendLine("  " + member.typeName + " " +
+                                (if (member.isPointer) "*" else "") + member.rawName)
+                        }
+                    }
+                }
             }
             appendLine()
             appendLine("FIRST " + preview.size + " BLOCKS")
