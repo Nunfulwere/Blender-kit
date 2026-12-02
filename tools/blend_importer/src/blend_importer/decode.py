@@ -59,6 +59,20 @@ class StructDecoder:
             raise BoundsError("Structure extends beyond block payload")
         return self._decode_struct(view, offset, struct_layout)
 
+    def decode_block(self, block) -> list[dict[str, Any]]:
+        """Decode the structure records stored in one BHead payload."""
+        if block.sdna_index < 0 or block.sdna_index >= len(self.layout.sdna.structs):
+            raise InvalidBlendFileError("BHead SDNA index is out of range")
+        struct_info = self.layout.sdna.structs[block.sdna_index]
+        struct_layout = self.layout.struct_layout(struct_info)
+        if block.count < 0 or block.count * struct_layout.size > block.length:
+            raise BoundsError("BHead structure count exceeds its payload")
+        view = memoryview(block.data)
+        return [
+            self._decode_struct(view, index * struct_layout.size, struct_layout)
+            for index in range(block.count)
+        ]
+
     def _decode_struct(self, view: memoryview, base: int,
                        struct_layout: StructLayout) -> dict[str, Any]:
         result: dict[str, Any] = {}
@@ -107,8 +121,9 @@ class AddressMap:
 
     def __init__(self, blocks):
         self._ranges = sorted(
-            (block.old_address, block.old_address + block.length, block)
-            for block in blocks if block.old_address and block.length
+            ((block.old_address, block.old_address + block.length, block)
+             for block in blocks if block.old_address and block.length),
+            key=lambda item: (item[0], item[1]),
         )
         self._starts = [item[0] for item in self._ranges]
 
