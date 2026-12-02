@@ -1,9 +1,17 @@
 Blender-kit
 Copyright 2026 Nunfulwere
 
-Blender-kit is distributed under the Apache License, Version 2.0.
-A copy of the license is available in the repository's LICENSE file.
+Blender-kit, including the standalone .blend importer in
+tools/blend_importer, is distributed under the Nunfulwere Public Credit
+License (MIT-based custom license). See LICENSE and
+tools/blend_importer/LICENSE. The custom license requires public attribution
+when a product, service, project, or other work incorporating the software
+is publicly released or made available.
 
-The standalone .blend importer in tools/blend_importer is a separately
-licensed component distributed under the MIT License. See
-tools/blend_importer/LICENSE for its copyright and license notice.
+Required public credit:
+"Powered by / incorporates Blender-kit by Nunfulwere:
+https://github.com/Nunfulwere/Blender-kit"
+
+When only the standalone importer is used, this equivalent credit is accepted:
+"Uses the Blender-kit .blend importer by Nunfulwere:
+https://github.com/Nunfulwere/Blender-kit"
