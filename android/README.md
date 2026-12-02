@@ -10,9 +10,9 @@ The app uses Android's Storage Access Framework. The user chooses a file from Do
 
 ## Current milestone: streaming container scan
 
-Version 0.1.0 reads the 12-byte Blender header, detects pointer width and byte order, then walks BHead blocks sequentially. Payloads are skipped rather than copied into one giant byte array. There is no arbitrary 32 MiB cap. The scanner displays the first 120 blocks and reports the DNA1 payload size.
+Version 0.1.0 reads the 12-byte Blender header, detects pointer width and byte order, then walks BHead blocks sequentially. Payloads are skipped rather than copied into one giant byte array, except the embedded DNA1 schema, which is read with a 64 MiB safety ceiling and decoded into SDNA names, types, type sizes, structures, and member fields. There is no arbitrary 32 MiB cap. The scanner displays the first 120 blocks and key Blender structure fields.
 
-This is a first native milestone, not a complete importer. It does not yet decode DNA1/SDNA, reconstruct datablocks, import geometry/materials/animation, or render a 3D preview. Those are subsequent milestones. Parsing is CPU work; GPU acceleration belongs to the future 3D preview/rendering layer, not binary parsing.
+This is a first native milestone, not a complete importer. It does not yet reconstruct datablocks, import geometry/materials/animation, or render a 3D preview. Those are subsequent milestones. Parsing is CPU work; GPU acceleration belongs to the future 3D preview/rendering layer, not binary parsing.
 
 ## Device limitations
 
