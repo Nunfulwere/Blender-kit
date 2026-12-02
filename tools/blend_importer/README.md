@@ -33,6 +33,7 @@ The package currently includes:
 - BHead structure-array decoding using each block's SDNA index and record count.
 - ABI-width-aware decoding of C `long` and `unsigned long` fields using the widths embedded in SDNA.
 - A generic datablock index for grouping block codes, resolving pointer addresses, and lazily caching decoded records.
+- Initial ID datablock discovery: extracts the two-character ID type code, user-facing name, struct name, record address, and complete decoded fields.
 
 Example:
 
@@ -48,9 +49,11 @@ print(blend.sdna.types if blend.sdna else None)
 if blend.sdna is not None:
     decoder = blend.create_decoder()  # uses this file's pointer width and byte order
     data_index = blend.data_index()
+    for datablock in data_index.id_records(decoder):
+        print(datablock.id_code, datablock.name, hex(datablock.address))
 ```
 
-Use `blend.create_decoder()` to obtain a decoder configured for the file's pointer width and endianness, and `blend.data_index()` to create its block/address index. The typed decoder and datablock index are low-level foundations, not yet a complete semantic importer. Pointer values are represented as `PointerRef` objects and can be looked up through the generic index. Records are decoded lazily and cached per block/decoder, and the cache can be cleared explicitly. Full object/mesh/material relationships, linked-library handling, and semantic extraction remain future work.
+Use `blend.create_decoder()` to obtain a decoder configured for the file's pointer width and endianness, and `blend.data_index()` to create its block/address index. `data_index.id_records(decoder)` discovers top-level records embedding Blender's `ID` struct and returns `IDRecord` values. Each record includes its BHead code, SDNA struct name, memory address, two-character ID code, decoded name, and complete decoded fields. This is an initial generic ID layer, not yet a complete semantic importer: object-to-data relationships, mesh geometry, material graphs, linked-library handling, and type-specific extraction remain future work. Pointer values are represented as `PointerRef` objects and can be looked up through the generic index. Records are decoded lazily and cached per block/decoder, and the cache can be cleared explicitly.
 
 ## Design constraints
 
