@@ -1,6 +1,13 @@
-MIT License
+NUNFULWERE PUBLIC CREDIT LICENSE
+(MIT-Based Custom License)
 
 Copyright (c) 2026 Nunfulwere
+
+This license is based on the MIT License, with the additional public-credit
+condition in Section 2. It is a custom license and is not the unmodified
+standard MIT License.
+
+1. PERMISSION
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -9,8 +16,39 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+(a) The above copyright notice and this permission notice, including this
+license and its public-credit condition, must be included in all copies or
+substantial portions of the Software.
+
+(b) If You publicly release, distribute, publish, or make available a product,
+application, service, project, or other work that incorporates the Software
+or a substantial portion of it, You must provide a clear, reasonably
+prominent public credit to the original project and its author. The credit
+must appear in at least one publicly accessible place associated with that
+release or work, such as its credits or acknowledgements, documentation,
+public project/repository page, or an equivalent public credits page. A
+private, internal, or personal use that is not made available to the public
+does not by itself trigger this public-credit condition.
+
+The required credit must identify "Nunfulwere" and "Blender-kit" and include
+a link to https://github.com/Nunfulwere/Blender-kit. The following wording
+satisfies this condition:
+
+"Powered by / incorporates Blender-kit by Nunfulwere:
+https://github.com/Nunfulwere/Blender-kit"
+
+If You use only the standalone .blend importer, the credit may instead say:
+
+"Uses the Blender-kit .blend importer by Nunfulwere:
+https://github.com/Nunfulwere/Blender-kit"
+
+The credit must remain visible for as long as the publicly released work is
+made available. You may use different wording if it gives equivalent
+identification and prominence. This condition requires a public attribution;
+it does not require a particular social-media platform, a promotional review,
+or endorsement by the author.
+
+2. DISCLAIMER
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -19,3 +57,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+3. INTERPRETATION
+
+This is a custom license. References to the MIT License describe its
+permissive-license basis only; this document's additional public-credit
+condition is part of the license and must not be omitted or treated as
+optional. If You cannot or do not wish to comply with that condition, You do
+not have permission under this license to exercise the permissions granted
+above.
