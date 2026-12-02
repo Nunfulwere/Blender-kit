@@ -11,6 +11,7 @@ from typing import Any
 
 from .decode import AddressMap, PointerRef, StructDecoder
 from .errors import BoundsError, InvalidBlendFileError
+from .ids import IDRecord, make_id_record
 
 
 class BlendDataIndex:
@@ -65,6 +66,34 @@ class BlendDataIndex:
         if record_index >= len(records):
             raise BoundsError("Pointer target is outside the decoded BHead records")
         return records[record_index]
+
+    def id_records(self, decoder: StructDecoder) -> tuple[IDRecord, ...]:
+        """Return top-level SDNA records that embed an ID struct.
+
+        This identifies Blender datablocks generically from their serialized
+        ID.name field. It does not attempt to interpret type-specific fields
+        such as mesh geometry or object transforms.
+        """
+        schema = decoder.layout.sdna
+        found = []
+        for block in self.blend_file.blocks:
+            if block.code in ("DNA1", "ENDB"):
+                continue
+            if block.sdna_index < 0 or block.sdna_index >= len(schema.structs):
+                continue
+            struct_info = schema.structs[block.sdna_index]
+            if not any(member.name == "id" and member.type_name == "ID"
+                       and not member.pointer for member in struct_info.members):
+                continue
+            struct_layout = decoder.layout.struct_layout(struct_info)
+            for record_index, fields in enumerate(self.records(block, decoder)):
+                record = make_id_record(
+                    block, struct_info.type_name, record_index,
+                    struct_layout.size, fields,
+                )
+                if record is not None:
+                    found.append(record)
+        return tuple(found)
 
     def clear_cache(self) -> None:
         """Release decoded record dictionaries and allow them to be rebuilt."""
