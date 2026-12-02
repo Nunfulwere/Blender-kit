@@ -27,3 +27,13 @@ The workflow `.github/workflows/deploy-test-lab.yml` publishes the `pages/` dire
 ## Current coverage
 
 The lab exercises header parsing, BHead traversal, SDNA parsing, typed record decoding, and generic ID name extraction. Object relationships, mesh geometry, shader/material graphs, texture data, armatures, animation, and complete scene reconstruction remain future milestones.
+
+
+## Android use
+
+1. Open the Pages URL in Chrome or Firefox on Android.
+2. Tap **Choose file** and select the `.blend` file from Downloads or another folder in the Android file picker.
+3. Tap **Run importer test** and keep the browser tab open until the report appears.
+4. If the browser reloads or closes, try a smaller file. The Android upload limit is 32 MiB to reduce memory pressure; this is a practical limit, not a guarantee that every device can process a file of that size.
+
+No Android app installation, Blender installation, paid server, or account is required to use the public test page.
