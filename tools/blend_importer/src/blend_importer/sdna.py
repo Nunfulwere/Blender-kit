@@ -45,7 +45,7 @@ def _read_c_string(reader: BinaryReader) -> str:
     chars = bytearray()
     while True:
         byte = reader.read(1)
-        if byte == b"\\0":
+        if byte == b"\0":
             break
         chars.extend(byte)
         if len(chars) > 65536:
