@@ -1,38 +1,60 @@
 # Standalone .blend Importer
 
-A self-contained reader for Blender's native `.blend` files. This tool is designed to be embedded or copied into unrelated applications without requiring Blender or its Python API.
+A self-contained reader for Blender's native `.blend` files. It is designed to be embedded or copied into unrelated applications without requiring Blender or its Python API.
 
 ## Goals
 
 - Parse Blender files directly, independently of a Blender installation.
-- Follow Blender's file-format behavior closely while maintaining an independent implementation.
-- Decode file headers, BHead blocks, SDNA schemas, and datablock relationships.
-- Expose application-neutral data rather than assuming a particular engine, renderer, or host application's object model.
-- Preserve unrecognized data where practical so newer or unsupported Blender structures are not silently discarded.
+- Follow Blender's file-format behavior while maintaining an independent implementation.
+- Decode file headers, BHead blocks, SDNA schemas, and eventually datablock relationships.
+- Expose application-neutral data for consuming applications and renderers.
+- Preserve unrecognized data where practical instead of silently discarding it.
 
 ## Planned data coverage
 
 - Mesh geometry, topology, normals, UV maps, color attributes, and other mesh attributes.
 - Shape keys and deformation data.
 - Armatures, bones, skinning weights, and animation.
-- Materials and shader graphs, including PBR properties such as base color, alpha, metallic, roughness, normal inputs, ambient occlusion, emission, transmission, IOR, and subsurface parameters.
-- Images, textures, texture-coordinate mappings, and external/packed resources.
+- Materials and shader graphs, including PBR properties: base color, alpha, metallic, roughness, normals, AO, emission, transmission, IOR, and subsurface.
+- Images, textures, texture-coordinate mappings, and external or packed resources.
 - Objects, transforms, collections, scenes, cameras, lights, curves, and other useful datablocks.
 
-The importer will expose material properties and graph connections as neutral data. A consuming application will decide how to map them to its own rendering system.
+Material properties and graph connections will be represented as neutral data. The consuming application chooses how to map them into its own rendering system.
+
+## Current implementation
+
+The package currently includes:
+
+- Header parsing for 32-bit/64-bit and little-/big-endian files.
+- BHead block iteration with bounds checks.
+- Embedded SDNA table parsing.
+- Initial SDNA layout calculation and typed scalar/array/pointer decoding.
+- An address-range map for locating BHead payloads from pointer values.
+
+Example:
+
+```python
+from blend_importer import open_blend
+
+blend = open_blend("model.blend")
+print(blend.version_string)
+print(len(blend.blocks))
+print(blend.sdna.types if blend.sdna else None)
+```
+
+The typed decoder is a low-level foundation, not yet a complete datablock importer. Pointer values are returned as `PointerRef` objects; higher-level datablock reconstruction, linked-library handling, and semantic extraction remain future work.
 
 ## Design constraints
 
 - No dependency on `bpy`, Blender executables, or a running Blender process.
-- Keep binary decoding, SDNA interpretation, datablock reconstruction, and high-level extraction as separate layers.
-- Handle file endianness, pointer width, supported file versions, and malformed input explicitly.
-- Do not silently discard unknown blocks or fields.
-- Keep this tool isolated under `tools/blend_importer/` so other Blender-kit tools can be developed independently.
+- Keep binary decoding, SDNA interpretation, datablock reconstruction, and high-level extraction separate.
+- Handle endianness, pointer width, file versions, and malformed input explicitly.
+- Keep this tool isolated under `tools/blend_importer/`.
 
-## Development status
+## Validation status
 
-Planning and architecture. Implementation and test fixtures will be added incrementally, beginning with the binary file reader and SDNA/BHead parsing.
+Synthetic unit tests cover the container, SDNA tables, and initial typed decoding. They have not yet been run against real `.blend` fixtures from multiple Blender versions. SDNA layout and ABI assumptions must be validated against such fixtures before claiming broad compatibility.
 
-## Reference
+## Reference and licensing
 
-The implementation may study Blender's publicly available source and file-format behavior as a technical reference. The importer will be independently written; Blender source code will not be copied into this project.
+Blender's public source and file-format behavior may be studied as a technical reference. This project is independently implemented and does not intentionally copy Blender source code. No distribution license has been selected for this package yet.
