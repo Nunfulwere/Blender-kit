@@ -12,6 +12,7 @@ import android.widget.TextView
 import java.io.BufferedInputStream
 import java.io.DataInputStream
 import java.io.EOFException
+import java.util.zip.GZIPInputStream
 import java.nio.ByteOrder
 
 class MainActivity : Activity() {
@@ -103,7 +104,12 @@ class MainActivity : Activity() {
     }
 
     private fun scanBlend(input: BufferedInputStream): String {
-        val data = DataInputStream(input)
+        input.mark(2)
+        val first = input.read()
+        val second = input.read()
+        input.reset()
+        val decodedStream = if (first == 0x1f && second == 0x8b) GZIPInputStream(input) else input
+        val data = DataInputStream(decodedStream)
         val header = ByteArray(12)
         data.readFully(header)
         if (!header.copyOfRange(0, 7).contentEquals("BLENDER".toByteArray(Charsets.US_ASCII))) {
@@ -145,6 +151,7 @@ class MainActivity : Activity() {
         }
         return buildString {
             appendLine("CONTAINER SCAN COMPLETE")
+            appendLine("Compression: " + if (first == 0x1f && second == 0x8b) "gzip" else "none detected")
             appendLine("File: " + selectedName)
             appendLine("Blender version marker: " + version)
             appendLine("Pointer width: " + (pointerSize * 8) + "-bit")
