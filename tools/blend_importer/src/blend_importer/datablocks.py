@@ -23,7 +23,7 @@ class BlendDataIndex:
             grouped[block.code].append(block)
         self.by_code = {code: tuple(items) for code, items in grouped.items()}
         self.addresses = AddressMap(blend_file.blocks)
-        self._record_cache: dict[tuple[int, int], tuple[dict[str, Any], ...]] = {}
+        self._record_cache: dict[tuple[int, StructDecoder], tuple[dict[str, Any], ...]] = {}
 
     def blocks(self, code: str) -> tuple:
         """Return all blocks with the requested four-character BHead code."""
@@ -35,7 +35,7 @@ class BlendDataIndex:
 
     def records(self, block, decoder: StructDecoder) -> tuple[dict[str, Any], ...]:
         """Decode and cache all records in a block for this decoder instance."""
-        key = (id(block), id(decoder))
+        key = (id(block), decoder)
         cached = self._record_cache.get(key)
         if cached is None:
             cached = tuple(decoder.decode_block(block))
