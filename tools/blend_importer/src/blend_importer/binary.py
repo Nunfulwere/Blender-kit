@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import gzip
 import io
+import os
 import struct
 from typing import BinaryIO
 
@@ -26,12 +27,12 @@ class BlendHeader:
         return "<" if self.byte_order == "little" else ">"
 
 
-def _read_all(source: bytes | bytearray | memoryview | str | BinaryIO,
+def _read_all(source: bytes | bytearray | memoryview | str | os.PathLike[str] | BinaryIO,
               max_file_size: int) -> bytes:
     if isinstance(source, (bytes, bytearray, memoryview)):
         data = bytes(source)
-    elif isinstance(source, str):
-        with open(source, "rb") as handle:
+    elif isinstance(source, (str, os.PathLike)):
+        with open(os.fspath(source), "rb") as handle:
             data = handle.read(max_file_size + 1)
     else:
         data = source.read(max_file_size + 1)
