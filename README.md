@@ -26,11 +26,15 @@ license, not the unmodified standard MIT License or Apache-2.0.
 
 ## Importer Test Lab
 
+### Native Android app
+
+The Android app is being developed for larger files. Unlike the browser test lab, it scans the file as a stream through Android's document picker instead of loading the entire file into browser memory. The first APK milestone reports the Blender header and BHead block table; SDNA decoding, full datablock import, and GPU preview are still planned. See [android/README.md](android/README.md) for its current scope and APK build workflow.
+
 The browser-based [Blender Importer Test Lab](https://nunfulwere.github.io/Blender-kit/) lets you select real `.blend` files and inspect the current parser's results without installing Blender or Python locally.
 
 - Files are read in your browser; the selected `.blend` is not uploaded to the site.
 - The lab loads the Python runtime and importer source code from public hosting.
-- file-size limit: 32 MiB on Android and 128 MiB on desktop.
+- Browser test-lab limits: 32 MiB on Android and 128 MiB on desktop. For larger Android files, use the native app when its APK build is available.
 - Reports include header details, binary blocks, embedded SDNA counts, and currently recognized ID datablocks.
 - A successful test covers only the implemented parser layers; it does not imply full mesh, material, animation, or scene import support.
 
