@@ -26,10 +26,12 @@ Material properties and graph connections will be represented as neutral data. T
 The package currently includes:
 
 - Header parsing for 32-bit/64-bit and little-/big-endian files.
+- File input from bytes, file-like objects, strings, and `pathlib.Path`/other path-like objects.
 - BHead block iteration with bounds checks.
 - Embedded SDNA table parsing.
 - Initial SDNA layout calculation and typed scalar/array/pointer decoding.
 - BHead structure-array decoding using each block's SDNA index and record count.
+- ABI-width-aware decoding of C `long` and `unsigned long` fields using the widths embedded in SDNA.
 - A generic datablock index for grouping block codes, resolving pointer addresses, and lazily caching decoded records.
 
 Example:
@@ -59,7 +61,7 @@ Use `blend.create_decoder()` to obtain a decoder configured for the file's point
 
 ## Validation status
 
-Synthetic unit tests cover the container, SDNA tables, and initial typed decoding. They have not yet been run against real `.blend` fixtures from multiple Blender versions. SDNA layout and ABI assumptions must be validated against such fixtures before claiming broad compatibility.
+Synthetic unit tests cover the container, SDNA tables, and initial typed decoding. A GitHub Actions workflow runs the importer unit suite on pushes and pull requests that change this tool. The tests have not yet been validated against real `.blend` fixtures from multiple Blender versions. SDNA layout and ABI assumptions must be validated against such fixtures before claiming broad compatibility.
 
 ## Licensing and required public credit
 
