@@ -6,7 +6,6 @@ from dataclasses import dataclass
 import struct
 from typing import Any
 
-from .binary import BinaryReader
 from .errors import BoundsError, InvalidBlendFileError
 from .layout import SDNALayout, StructLayout
 
@@ -31,8 +30,8 @@ class StructDecoder:
         "char": "b", "signed char": "b", "uchar": "B", "unsigned char": "B",
         "short": "h", "short int": "h", "ushort": "H", "unsigned short": "H",
         "int": "i", "int32_t": "i", "uint": "I", "unsigned int": "I",
-        "long": "q", "long long": "q", "int64_t": "q",
-        "ulong": "Q", "unsigned long": "Q", "uint64_t": "Q",
+        "long long": "q", "int64_t": "q",
+        "ulong long": "Q", "unsigned long long": "Q", "uint64_t": "Q",
         "float": "f", "double": "d", "bool": "B",
     }
 
@@ -104,12 +103,21 @@ class StructDecoder:
         nested_struct = self.layout._struct_by_type.get(type_index)
         if nested_struct is not None:
             return self._decode_struct(raw, 0, self.layout.struct_layout(nested_struct))
-        fmt = self._FORMATS.get(type_name)
+        fmt = self._scalar_format(type_name, len(raw))
         if fmt is not None and struct.calcsize(self.endian_prefix + fmt) == len(raw):
             return struct_module_unpack(self.endian_prefix + fmt, raw)
         if type_name in ("void",):
             return RawValue(type_name, bytes(raw))
         return RawValue(type_name, bytes(raw))
+
+    @classmethod
+    def _scalar_format(cls, type_name: str, width: int) -> str | None:
+        # C long follows the ABI used to write the file, not the host Python ABI.
+        if type_name == "long":
+            return {4: "i", 8: "q"}.get(width)
+        if type_name in ("ulong", "unsigned long"):
+            return {4: "I", 8: "Q"}.get(width)
+        return cls._FORMATS.get(type_name)
 
 
 def struct_module_unpack(fmt: str, raw: memoryview) -> Any:
