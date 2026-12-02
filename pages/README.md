@@ -18,7 +18,7 @@ The page runs the standalone Python importer in-browser using Pyodide. It curren
 
 The selected file is read using the browser File API and written into the in-browser Python virtual filesystem. It is not sent to the GitHub Pages site or an application backend. The page does download Pyodide and the public importer source code.
 
-The current UI enforces a 256 MiB file-size limit. Browser memory availability may impose a lower practical limit on some devices. Test with copies of important files and avoid treating a successful container parse as proof of complete Blender project support.
+The UI limit is 32 MiB on Android and 128 MiB on desktop. Browser memory availability may impose a lower practical limit on some devices. Test with copies of important files and avoid treating a successful container parse as proof of complete Blender project support.
 
 ## Deploying
 
