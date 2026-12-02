@@ -25,6 +25,22 @@ class BlendFile:
     def blocks_by_code(self, code: str) -> tuple[BHead, ...]:
         return tuple(block for block in self.blocks if block.code == code)
 
+    def create_decoder(self):
+        """Create a typed SDNA decoder configured for this file's ABI."""
+        if self.sdna is None:
+            raise InvalidBlendFileError("This .blend file has no embedded SDNA schema")
+        from .decode import StructDecoder
+        from .layout import SDNALayout
+
+        layout = SDNALayout(self.sdna, self.header.pointer_size)
+        return StructDecoder(layout, self.header.endian_prefix)
+
+    def data_index(self):
+        """Build a generic block/address index for this file."""
+        from .datablocks import BlendDataIndex
+
+        return BlendDataIndex(self)
+
 
 def open_blend(source: Any, *, max_file_size: int = 2 * 1024 * 1024 * 1024) -> BlendFile:
     """Read a .blend file or bytes-like object without importing Blender."""
