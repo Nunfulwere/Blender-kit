@@ -11,10 +11,19 @@ from .errors import (
 )
 from .file import BlendFile, open_blend
 from .datablocks import BlendDataIndex
+from .decode import AddressMap, PointerRef, RawValue, StructDecoder
+from .layout import MemberLayout, SDNALayout, StructLayout
 
 __all__ = [
     "BlendFile",
     "BlendDataIndex",
+    "AddressMap",
+    "PointerRef",
+    "RawValue",
+    "StructDecoder",
+    "MemberLayout",
+    "SDNALayout",
+    "StructLayout",
     "BlendImportError",
     "BoundsError",
     "InvalidBlendFileError",
