@@ -1,0 +1,29 @@
+# Blender Importer Test Lab
+
+The public test lab is deployed with GitHub Pages:
+
+https://nunfulwere.github.io/Blender-kit/
+
+## What it does
+
+The page runs the standalone Python importer in-browser using Pyodide. It currently reports:
+
+- Blender header version, pointer width, and byte order
+- BHead block inventory
+- Embedded SDNA name, type, and struct counts
+- Generic ID-bearing datablocks and their names/addresses
+- Parser exceptions for files the current implementation cannot read
+
+## Privacy and limits
+
+The selected file is read using the browser File API and written into the in-browser Python virtual filesystem. It is not sent to the GitHub Pages site or an application backend. The page does download Pyodide and the public importer source code.
+
+The current UI enforces a 256 MiB file-size limit. Browser memory availability may impose a lower practical limit on some devices. Test with copies of important files and avoid treating a successful container parse as proof of complete Blender project support.
+
+## Deploying
+
+The workflow `.github/workflows/deploy-test-lab.yml` publishes the `pages/` directory. In repository Settings → Pages, choose **GitHub Actions** as the deployment source. A manual run is also available through the Actions tab.
+
+## Current coverage
+
+The lab exercises header parsing, BHead traversal, SDNA parsing, typed record decoding, and generic ID name extraction. Object relationships, mesh geometry, shader/material graphs, texture data, armatures, animation, and complete scene reconstruction remain future milestones.
