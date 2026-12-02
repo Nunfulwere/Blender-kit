@@ -41,9 +41,14 @@ blend = open_blend("model.blend")
 print(blend.version_string)
 print(len(blend.blocks))
 print(blend.sdna.types if blend.sdna else None)
+
+# When the file includes SDNA, create a decoder and address index:
+if blend.sdna is not None:
+    decoder = blend.create_decoder()  # uses this file's pointer width and byte order
+    data_index = blend.data_index()
 ```
 
-The typed decoder and datablock index are low-level foundations, not yet a complete semantic importer. Pointer values are represented as `PointerRef` objects and can be looked up through the generic index. Records are decoded lazily and cached per block/decoder, and the cache can be cleared explicitly. Full object/mesh/material relationships, linked-library handling, and semantic extraction remain future work.
+Use `blend.create_decoder()` to obtain a decoder configured for the file's pointer width and endianness, and `blend.data_index()` to create its block/address index. The typed decoder and datablock index are low-level foundations, not yet a complete semantic importer. Pointer values are represented as `PointerRef` objects and can be looked up through the generic index. Records are decoded lazily and cached per block/decoder, and the cache can be cleared explicitly. Full object/mesh/material relationships, linked-library handling, and semantic extraction remain future work.
 
 ## Design constraints
 
