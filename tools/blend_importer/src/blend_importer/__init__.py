@@ -13,10 +13,12 @@ from .file import BlendFile, open_blend
 from .datablocks import BlendDataIndex
 from .decode import AddressMap, PointerRef, RawValue, StructDecoder
 from .layout import MemberLayout, SDNALayout, StructLayout
+from .ids import IDRecord
 
 __all__ = [
     "BlendFile",
     "BlendDataIndex",
+    "IDRecord",
     "AddressMap",
     "PointerRef",
     "RawValue",
