@@ -25,8 +25,14 @@ class DatablockIndexTests(unittest.TestCase):
         index = BlendDataIndex(FakeBlendFile([block]))
         decoder = StructDecoder(SDNALayout(schema, 8), "<")
         self.assertEqual(index.blocks("DATA"), (block,))
-        self.assertEqual(index.decode_pointer(PointerRef(0x3000), decoder), {"value": 123})
+        first = index.decode_pointer(PointerRef(0x3000), decoder)
+        second = index.decode_pointer(PointerRef(0x3000), decoder)
+        self.assertEqual(first, {"value": 123})
+        self.assertIs(first, second)
         self.assertIsNone(index.decode_pointer(PointerRef(0), decoder))
+        index.clear_cache()
+        self.assertEqual(index.decode_pointer(PointerRef(0x3000), decoder), {"value": 123})
+        self.assertIsNot(first, index.decode_pointer(PointerRef(0x3000), decoder))
 
 
 if __name__ == "__main__":
