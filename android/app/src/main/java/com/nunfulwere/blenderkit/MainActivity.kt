@@ -129,6 +129,7 @@ class MainActivity : Activity() {
         var blocks = 0L
         var payloadBytes = 0L
         var dnaBytes = -1L
+        var sdnaSchema: SdnaSchema? = null
         val preview = ArrayList<String>()
         while (true) {
             val codeBytes = ByteArray(4)
@@ -142,10 +143,20 @@ class MainActivity : Activity() {
             readUInt(data, byteOrder)
             blocks++
             payloadBytes += length
-            if (code == "DNA1") dnaBytes = length
+            if (code == "DNA1") {
+                if (dnaBytes >= 0) error("Multiple DNA1 schema blocks found.")
+                dnaBytes = length
+            }
             if (preview.size < 120) preview.add(code + "    " + length + " bytes")
             if (length > Int.MAX_VALUE.toLong() * 16L) error("Implausible block length: " + length)
-            skipFully(data, length)
+            if (code == "DNA1") {
+                if (length > MAX_DNA_BYTES) error("DNA1 schema block exceeds the 64 MiB safety limit.")
+                val dnaPayload = ByteArray(length.toInt())
+                data.readFully(dnaPayload)
+                sdnaSchema = SdnaReader(dnaPayload, byteOrder).parse()
+            } else {
+                skipFully(data, length)
+            }
             if (code == "ENDB") break
             if (blocks > 2_000_000L) error("Block-count safety limit reached.")
         }
@@ -159,11 +170,21 @@ class MainActivity : Activity() {
             appendLine("Blocks scanned: " + blocks)
             appendLine("Total block payload bytes: " + payloadBytes)
             appendLine("Embedded SDNA (DNA1): " + if (dnaBytes >= 0) dnaBytes.toString() + " bytes" else "not found")
+            if (sdnaSchema != null) {
+                appendLine("SDNA names: " + sdnaSchema.nameCount)
+                appendLine("SDNA types: " + sdnaSchema.typeCount)
+                appendLine("SDNA structs: " + sdnaSchema.structCount)
+                appendLine()
+                appendLine("FIRST 40 SDNA STRUCTURES")
+                sdnaSchema.structs.take(40).forEach { struct ->
+                    appendLine(struct.typeName + "  (" + struct.members.size + " members)")
+                }
+            }
             appendLine()
             appendLine("FIRST " + preview.size + " BLOCKS")
             preview.forEach { appendLine(it) }
             appendLine()
-            append("This is the native container-scanner milestone. SDNA decoding, datablock extraction, full geometry import, and GPU preview are not implemented in this APK build yet.")
+            append("SDNA schema decoding is now included. Datablock decoding, geometry/material/animation import, and GPU preview remain future milestones.")
         }
     }
 
@@ -201,5 +222,5 @@ class MainActivity : Activity() {
         }
     }
 
-    companion object { private const val PICK_FILE = 4107 }
+    companion object { private const val PICK_FILE = 4107; private const val MAX_DNA_BYTES = 64L * 1024L * 1024L }
 }
