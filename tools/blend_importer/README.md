@@ -55,6 +55,8 @@ The typed decoder is a low-level foundation, not yet a complete datablock import
 
 Synthetic unit tests cover the container, SDNA tables, and initial typed decoding. They have not yet been run against real `.blend` fixtures from multiple Blender versions. SDNA layout and ABI assumptions must be validated against such fixtures before claiming broad compatibility.
 
-## Reference and licensing
+## Licensing and attribution
 
-Blender's public source and file-format behavior may be studied as a technical reference. This project is independently implemented and does not intentionally copy Blender source code. No distribution license has been selected for this package yet.
+This standalone importer is licensed under the MIT License; see [LICENSE](LICENSE). If you use or redistribute this importer, retain its copyright notice and the MIT license text. The main Blender-kit repository is licensed separately under Apache-2.0. The importer subdirectory has its own MIT license, which applies to this importer rather than changing the license of the rest of the repository.
+
+Blender's public source and file-format behavior may be studied as a technical reference. This project is independently implemented and does not intentionally copy Blender source code.
