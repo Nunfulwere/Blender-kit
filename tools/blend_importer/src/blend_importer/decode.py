@@ -86,9 +86,9 @@ class StructDecoder:
             address = int.from_bytes(raw, "little" if self.endian_prefix == "<" else "big")
             return PointerRef(address)
         type_name = self.layout.sdna.types[type_index]
-        struct = self.layout._struct_by_type.get(type_index)
-        if struct is not None:
-            return self._decode_struct(raw, 0, self.layout.struct_layout(struct))
+        nested_struct = self.layout._struct_by_type.get(type_index)
+        if nested_struct is not None:
+            return self._decode_struct(raw, 0, self.layout.struct_layout(nested_struct))
         fmt = self._FORMATS.get(type_name)
         if fmt is not None and struct.calcsize(self.endian_prefix + fmt) == len(raw):
             return struct_module_unpack(self.endian_prefix + fmt, raw)
