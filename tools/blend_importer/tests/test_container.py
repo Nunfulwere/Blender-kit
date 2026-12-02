@@ -1,5 +1,7 @@
 import struct
+import tempfile
 import unittest
+from pathlib import Path
 
 from blend_importer import InvalidBlendFileError, open_blend
 from blend_importer.binary import parse_header
@@ -62,6 +64,15 @@ class BlockTests(unittest.TestCase):
         self.assertEqual(blend.version_string, "4.00")
         self.assertIsNone(blend.sdna)
         self.assertEqual(len(blend.blocks), 1)
+
+    def test_open_blend_from_pathlib_path(self):
+        data = make_header() + make_block("ENDB")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "minimal.blend"
+            path.write_bytes(data)
+            blend = open_blend(path)
+            self.assertEqual(blend.version_string, "4.00")
+            self.assertEqual(len(blend.blocks), 1)
 
 
 if __name__ == "__main__":
