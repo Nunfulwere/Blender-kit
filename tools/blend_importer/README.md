@@ -30,7 +30,7 @@ The package currently includes:
 - Embedded SDNA table parsing.
 - Initial SDNA layout calculation and typed scalar/array/pointer decoding.
 - BHead structure-array decoding using each block's SDNA index and record count.
-- A generic datablock index for grouping block codes and resolving pointer addresses to typed records.
+- A generic datablock index for grouping block codes, resolving pointer addresses, and lazily caching decoded records.
 
 Example:
 
@@ -43,7 +43,7 @@ print(len(blend.blocks))
 print(blend.sdna.types if blend.sdna else None)
 ```
 
-The typed decoder and datablock index are low-level foundations, not yet a complete semantic importer. Pointer values are represented as `PointerRef` objects and can be looked up through the generic index; full object/mesh/material relationships, linked-library handling, and semantic extraction remain future work.
+The typed decoder and datablock index are low-level foundations, not yet a complete semantic importer. Pointer values are represented as `PointerRef` objects and can be looked up through the generic index. Records are decoded lazily and cached per block/decoder, and the cache can be cleared explicitly. Full object/mesh/material relationships, linked-library handling, and semantic extraction remain future work.
 
 ## Design constraints
 
