@@ -30,6 +30,14 @@ class TypedDecodeTests(unittest.TestCase):
         self.assertEqual(result["target"], PointerRef(0x1234))
         self.assertEqual(result["pair"], [7, 9])
 
+    def test_decode_bhead(self):
+        payload = struct.pack("<ifQii", 5, 1.25, 0, 2, 3)
+        block = BHead("DATA", len(payload), 0x2000, 0, 1, 0, 0, memoryview(payload))
+        decoded = StructDecoder(SDNALayout(self.sdna, 8), "<").decode_block(block)
+        self.assertEqual(len(decoded), 1)
+        self.assertEqual(decoded[0]["value"], 5)
+        self.assertEqual(decoded[0]["pair"], [2, 3])
+
     def test_address_map(self):
         block = BHead("DATA", 8, 0x1000, 0, 1, 0, 0, memoryview(b"abcdefgh"))
         found = AddressMap([block]).resolve(PointerRef(0x1003))
