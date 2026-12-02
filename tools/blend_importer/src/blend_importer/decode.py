@@ -1,6 +1,7 @@
 """Typed decoding primitives for SDNA-described Blender blocks."""
 from __future__ import annotations
 
+from bisect import bisect_right
 from dataclasses import dataclass
 import struct
 from typing import Any
@@ -130,10 +131,13 @@ class AddressMap:
     def locate(self, address: int):
         if address == 0:
             return None
-        # Number of blocks is usually modest; linear scan avoids an extra dependency.
-        for start, end, block in self._ranges:
-            if start <= address < end:
-                return block, address - start
+        # Find the last range whose start is not greater than the address.
+        index = bisect_right(self._starts, address) - 1
+        if index < 0:
+            return None
+        start, end, block = self._ranges[index]
+        if start <= address < end:
+            return block, address - start
         return None
 
     def resolve(self, pointer: PointerRef):
