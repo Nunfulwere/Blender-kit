@@ -9,7 +9,7 @@ description = "Standalone, application-neutral reader for Blender .blend files"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Nunfulwere" }]
-license = "MIT"
+license = "LicenseRef-Nunfulwere-Public-Credit"
 dependencies = []
 
 [tool.setuptools]
