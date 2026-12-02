@@ -23,3 +23,15 @@ Suggested credit:
 Private, internal, or personal use that is not made available to the public
 does not by itself trigger the public-credit condition. This is a custom
 license, not the unmodified standard MIT License or Apache-2.0.
+
+## Importer Test Lab
+
+The browser-based [Blender Importer Test Lab](https://nunfulwere.github.io/Blender-kit/) lets you select real `.blend` files and inspect the current parser's results without installing Blender or Python locally.
+
+- Files are read in your browser; the selected `.blend` is not uploaded to the site.
+- The lab loads the Python runtime and importer source code from public hosting.
+- Current file-size limit: 256 MiB.
+- Reports include header details, binary blocks, embedded SDNA counts, and currently recognized ID datablocks.
+- A successful test covers only the implemented parser layers; it does not imply full mesh, material, animation, or scene import support.
+
+**First-time Pages setup:** in the repository's GitHub Settings → Pages, set the build/deployment source to **GitHub Actions**. The `.github/workflows/deploy-test-lab.yml` workflow then publishes the `pages/` directory on pushes affecting the lab or importer source.
