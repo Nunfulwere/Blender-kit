@@ -1,0 +1,9 @@
+Blender-kit
+Copyright 2026 Nunfulwere
+
+Blender-kit is distributed under the Apache License, Version 2.0.
+A copy of the license is available in the repository's LICENSE file.
+
+The standalone .blend importer in tools/blend_importer is a separately
+licensed component distributed under the MIT License. See
+tools/blend_importer/LICENSE for its copyright and license notice.
